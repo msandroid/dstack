@@ -1,0 +1,24 @@
+{
+	"name": "dstack",
+	"displayName": "dstack",
+	"version": "0.1.0",
+	"description": "Private skill pack for white-labeling and selling self-hosted business apps (Gauzy CE / Slate-style deployments).",
+	"author": {
+		"name": "msandroid"
+	},
+	"license": "UNLICENSED",
+	"keywords": [
+		"white-label",
+		"branding",
+		"gauzy",
+		"slate",
+		"resale"
+	],
+	"category": "developer-tools",
+	"tags": [
+		"white-label",
+		"branding",
+		"deployment"
+	],
+	"skills": "./skills/"
+}
