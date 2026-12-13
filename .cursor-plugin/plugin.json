@@ -1,8 +1,8 @@
 {
 	"name": "dstack",
 	"displayName": "dstack",
-	"version": "0.1.0",
-	"description": "Private skill pack for white-labeling and selling self-hosted business apps (Gauzy CE / Slate-style deployments).",
+	"version": "0.2.0",
+	"description": "Private skill pack for white-labeling Gauzy CE / Slate-style apps and Liquid Glass UI design/implementation.",
 	"author": {
 		"name": "msandroid"
 	},
@@ -12,13 +12,18 @@
 		"branding",
 		"gauzy",
 		"slate",
-		"resale"
+		"resale",
+		"liquid-glass",
+		"ui",
+		"design-system"
 	],
 	"category": "developer-tools",
 	"tags": [
 		"white-label",
 		"branding",
-		"deployment"
+		"deployment",
+		"liquid-glass",
+		"ui"
 	],
 	"skills": "./skills/"
 }
