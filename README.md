@@ -12,6 +12,7 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 | --- | --- |
 | [`white-label-app`](skills/white-label-app/SKILL.md) | Renaming product/company, swapping logos/meta, disabling demo mode, scrubbing upstream brand surfaces, writing resale docs |
 | [`liquid-glass-ui`](skills/liquid-glass-ui/SKILL.md) | Liquid Glass 設計・実装・移行・監査（Apple HIG、Web/Expo/Flutter、Figma トークン） |
+| [`kanji-only-reply`](skills/kanji-only-reply/SKILL.md) | ユーザーへの返信方法のルール（要点のみ、漢字・英数字・記号のみ、句読点なし） |
 
 ### liquid-glass-ui
 
