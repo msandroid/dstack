@@ -31,7 +31,10 @@ def log(m):
     print(m, flush=True)
     if out: out.write(m + "\n"); out.flush()
 
-ignore = shutil.ignore_patterns(".git", "node_modules", "dist", "unreal", "public", "e2e")
+# 重い生成物と素材は写さない（unreal はソースとマスターデータ JSON を検査対象にするので丸ごとは外さない）
+ignore = shutil.ignore_patterns(".git", "node_modules", "dist", "public", "e2e",
+                               "Binaries", "Intermediate", "Saved", "DerivedDataCache",
+                               "*.uasset", "*.umap", "*.mp4", "*.webm", "*.png", "*.jpg", "*.jpeg", "*.wav", "*.ogg")
 results = []
 for m in spec["mutations"]:
     tmp = tempfile.mkdtemp(prefix="fvmut-")
@@ -40,10 +43,17 @@ for m in spec["mutations"]:
     shutil.copytree(src, dst, ignore=ignore, symlinks=True)
     p = os.path.join(dst, m["file"])
     text = open(p, encoding="utf-8").read()
-    n = text.count(m["old"])
-    if n != 1:
-        log(f"[{m['id']}] ERROR old が {n} 箇所（1 箇所であること）"); results.append((m["id"], "ERROR")); shutil.rmtree(tmp); continue
-    open(p, "w", encoding="utf-8").write(text.replace(m["old"], m["new"]))
+    # 1 ミューテーション = 1 ファイルへの置換 1 つ以上（"edits": [{"old","new"},...] で複数可）
+    edits = m.get("edits") or [{"old": m["old"], "new": m["new"]}]
+    bad = None
+    for e in edits:
+        n = text.count(e["old"])
+        if n != 1:
+            bad = n; break
+        text = text.replace(e["old"], e["new"])
+    if bad is not None:
+        log(f"[{m['id']}] ERROR old が {bad} 箇所（1 箇所であること）"); results.append((m["id"], "ERROR")); shutil.rmtree(tmp); continue
+    open(p, "w", encoding="utf-8").write(text)
     cmd = os.path.expandvars(spec["verify"].replace("{dir}", dst))
     t = time.time()
     r = subprocess.run(cmd, shell=True, cwd=dst, capture_output=True, text=True)
@@ -55,5 +65,6 @@ for m in spec["mutations"]:
     shutil.rmtree(tmp)
 
 killed = sum(1 for _, v in results if v == "KILLED")
+# ERROR（置換先が見つからない）は検出扱いにしない
 log(f"[summary] {spec['description']}: killed={killed}/{len(results)}")
 sys.exit(0 if killed == len(results) else 1)

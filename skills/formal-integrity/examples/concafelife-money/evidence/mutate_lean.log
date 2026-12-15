@@ -1,18 +1,18 @@
-[L1-spend-guard-removed] KILLED exit=1 0.8s  (購入時の残高確認を外す（engine.ts の if (state.money < price) return state を消すのと同じ）)
+[L1-spend-guard-removed] KILLED exit=1 0.6s  (購入時の残高確認を外す（engine.ts の if (state.money < price) return state を消すのと同じ）)
     | h : 0 ≤ s.money
     | p : Nat
     | ⊢ 0 ≤ s.money - ↑p
     | Some required targets logged failures:
     | - ConcafeMoney.Proofs
     | error: build failed
-[L2-store-floor-removed] KILLED exit=1 0.7s  (日次決算の最低純利益 8000 円を外す（赤字決算で残高が減る）)
+[L2-store-floor-removed] KILLED exit=1 0.6s  (日次決算の最低純利益 8000 円を外す（赤字決算で残高が減る）)
     |  a := s.money
     |  b := g
     |  c := e
     | Some required targets logged failures:
     | - ConcafeMoney.Proofs
     | error: build failed
-[L3-ring-affordability-removed] KILLED exit=1 0.7s  (指輪代金の支払い可否確認を外す)
+[L3-ring-affordability-removed] KILLED exit=1 0.5s  (指輪代金の支払い可否確認を外す)
     | rp : Nat
     | h✝ : ¬0 < s.ringCount
     | ⊢ 0 ≤ { money := s.money - ↑rp, ringCount := s.ringCount }.money

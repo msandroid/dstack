@@ -17,9 +17,9 @@ description: >-
 | パス | 役割 |
 | --- | --- |
 | `scripts/fv_setup.sh` | ツールチェーンを版固定で導入（Lean 4.37.0 / Quint 0.35.0 / tsx 4.23.16 / TLC 1.7.4、SHA-256 照合） |
-| `scripts/fv_check.sh` | ゲート。`lean`（凍結照合→禁止トークン→`lake build`→`#print axioms`）`quint` `tlc` `freeze` |
+| `scripts/fv_check.sh` | ゲート。`lean`（凍結照合→禁止トークン→`lake build`→`#print axioms` と主張の型固定→`leanchecker` でカーネル再検査）`quint` `tlc` `freeze` |
 | `scripts/fv_mutate.py` | 負の対照実験。変異を当てて検査が **落ちる** ことを確認（1 つでも通れば exit 1） |
-| `templates/lean/` | Lean 雛形（`Game/Spec.lean` 凍結仕様 `Game/Proofs.lean` 証明 `Check.lean` 公理監査） |
+| `templates/lean/` | Lean 雛形（`Game/Spec.lean` 凍結仕様 `Game/Proofs.lean` 証明 `Check.lean` 公理監査と主張の型固定） |
 | `templates/quint/inventory.qnt` `templates/tla/Inventory.tla` | 並行在庫・経済の雛形（原子的購入 / check-then-act 競合で反例） |
 | `templates/mutations.json` | 雛形の負の対照 |
 | `examples/concafelife-money/` | 実証: ConcafeLife の「所持金は 0 円未満にならない」を Lean で証明し 実コードにブリッジ |
@@ -39,13 +39,16 @@ GitHub Actions は使わない。すべてローカルで `fv_check.sh` と `fv_
    - モデル: ガードを 1 行外す → 証明失敗 / 反例が出ること
    - ゲート: 主張を `True` にする `sorry` `axiom` `#print axioms` 削除 → `fv_check.sh` が落ちること
    - 実コード: 本物のガードを消す → ブリッジ検査が落ちること
-6. **実コードとのブリッジと版固定** — 実装を Lean にしない場合は性質のランダム検査（Cedar 型）で本物のコードに同じ不変条件を当て モデルの前提（価格は 0 以上の整数 など）もマスターデータで検査する。`lean-toolchain` を固定し 凍結ハッシュ・公理監査・生ログを `evidence/` に残す。
+6. **実コードとのブリッジ 棚卸し 版固定** — 実装の中で状態を書き換える箇所を棚卸しし（例 `examples/concafelife-money/census/`）抽象との対応表を機械可読にして 増減したら落とす。ブリッジは「違反0件」が空振りでないことを示すため 例外・非整数・一度も状態を動かさなかった操作を失敗にし 乱数で届きにくい境界（高額の支払いなど）は直接当てる。 実装を Lean にしない場合は性質のランダム検査（Cedar 型）で本物のコードに同じ不変条件を当て モデルの前提（価格は 0 以上の整数 など）もマスターデータで検査する。`lean-toolchain` を固定し 凍結ハッシュ・公理監査・生ログを `evidence/` に残す。
 
 ## 報酬ハッキング対策（ゲートが機械的に止めるもの）
 
 - 仕様・`Check.lean`・`lean-toolchain`・`lakefile` の変更 → `FROZEN.sha256` 不一致で FAIL（再凍結は人間が仕様を承認したときだけ）
 - 証明ファイルの `sorry` `admit` `axiom` `native_decide` `@[implemented_by]` `@[extern]` `unsafe` → FAIL
+- 証明ファイルの `run_cmd` `run_elab` `run_meta` `#eval` `skipKernelTC` `addDeclWithoutChecking` → FAIL（多層防御の1枚目 正規表現は回避できる）
 - `#print axioms` に `propext` `Classical.choice` `Quot.sound` 以外（`sorryAx` `Lean.ofReduceBool` 独自公理）→ FAIL
+- `#print axioms` で監査する定理に `Check.lean` の `example : <凍結した主張> := <定理>` がない → FAIL（Proofs 側で定理の型を `True` にすり替えても `#print axioms` は通るため 型を凍結側で固定する）
+- `lake env leanchecker <lib>` でカーネル再検査が通らない → FAIL（`debug.skipKernelTC` やメタプログラミングでカーネル検査を飛ばして登録した宣言は 型が合っていなくても `#print axioms` が「公理なし」と出す。2026-12-16 の精査で実際に通過を確認し 塞いだ）
 - 仕様を弱めて通したくなったら止まって報告する。弱めた仕様で緑にしない。
 
 ## 使い方
@@ -67,5 +70,5 @@ AI 補助（任意）: Lean は `lean-lsp-mcp`（ゴール取得・タクティ�
 
 - 不変条件の自然言語 1 文と 抽象化した範囲（証明境界の外）
 - `fv_check.sh` の生ログと exit code（`#print axioms` の行を含む）
-- ミューテーション結果 `killed=N/N`
+- ミューテーション結果 `killed=N/N`（各変異が狙った層で落ちたことを生ログで確認する。別の層で偶然落ちているなら狙いの層は未検証）
 - 実コードブリッジの実行数と結果 対象コミット

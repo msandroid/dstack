@@ -1,2 +1,4 @@
-concafelife commit: cec34c93c8aca03b45d877eaf462916340328876
-2026-12-15T02:59:02Z
+concafelife commit: 8927d1eae5978e6a8d0ede583957d02710374864
+dstack commit: 1aeb2e78ae43320fa5b0d942b5b57f6133eea481
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+2026-12-15T15:53:18Z

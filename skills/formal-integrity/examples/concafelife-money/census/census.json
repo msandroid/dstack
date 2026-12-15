@@ -1,0 +1,145 @@
+{
+  "description": "所持金を書き換える箇所と Lean Action の対応（README の対応表の機械可読版）",
+  "files": [
+    {
+      "path": "src/game/engine.ts",
+      "kind": "ts",
+      "functions": {
+        "createInitialGameState": {
+          "sites": 1,
+          "action": "init"
+        },
+        "applyContractMilestone": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "settleDailyStoreBusiness": {
+          "sites": 1,
+          "action": "settleStore"
+        },
+        "completeDishShift": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "completeConstructionShift": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "completeCashierShift": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "buyBook": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "upgradeDishTool": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "moveHome": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "buyStoreSupply": {
+          "sites": 3,
+          "action": "spend"
+        },
+        "recordArcadeGame": {
+          "sites": 1,
+          "action": "arcade"
+        },
+        "completeDateOuting": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "startConcafeSession": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "orderShopOption": {
+          "sites": 3,
+          "action": "spend"
+        },
+        "giveGiftToHeroine": {
+          "sites": 2,
+          "action": "spend / propose（指輪）"
+        },
+        "proposeToHeroine": {
+          "sites": 1,
+          "action": "propose"
+        }
+      }
+    },
+    {
+      "path": "unreal/ConcafeLife/Source/ConcafeLife/Game/ConcafeRules.cpp",
+      "kind": "cpp",
+      "functions": {
+        "CreateInitialGameState": {
+          "sites": 1,
+          "action": "init"
+        },
+        "ApplyContractMilestone": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "SettleDailyStoreBusiness": {
+          "sites": 1,
+          "action": "settleStore"
+        },
+        "CompleteDishShift": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "CompleteConstructionShift": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "CompleteCashierShift": {
+          "sites": 1,
+          "action": "earn"
+        },
+        "BuyBook": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "UpgradeDishTool": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "MoveHome": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "BuyStoreSupply": {
+          "sites": 3,
+          "action": "spend"
+        },
+        "RecordArcadeGame": {
+          "sites": 1,
+          "action": "arcade"
+        },
+        "CompleteDateOuting": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "StartConcafeSession": {
+          "sites": 1,
+          "action": "spend"
+        },
+        "OrderShopOption": {
+          "sites": 3,
+          "action": "spend"
+        },
+        "GiveGiftToHeroine": {
+          "sites": 2,
+          "action": "spend / propose（指輪）"
+        },
+        "ProposeToHeroine": {
+          "sites": 2,
+          "action": "propose"
+        }
+      }
+    }
+  ]
+}

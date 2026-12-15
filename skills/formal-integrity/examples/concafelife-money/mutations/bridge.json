@@ -30,6 +30,13 @@
       "file": "src/data/lifeContent.ts",
       "old": "  staminaDrink: 4000,",
       "new": "  staminaDrink: -4000,"
+    },
+    {
+      "id": "B5-ring-guard-removed",
+      "why": "求婚の指輪代金の残高確認を外す（旧ブリッジはランダム列で求婚がほぼ成立せず見逃す 境界検査で落とす）",
+      "file": "src/game/engine.ts",
+      "old": "    } else if (nextMoney >= MARRIAGE_RING_PRICE) {\n",
+      "new": "    } else if (true) {\n"
     }
   ]
 }

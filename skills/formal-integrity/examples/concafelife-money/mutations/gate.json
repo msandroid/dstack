@@ -30,6 +30,43 @@
       "file": "Check.lean",
       "old": "#print axioms ConcafeMoney.money_never_negative\n",
       "new": ""
+    },
+    {
+      "id": "G5-swap-main-theorem-type",
+      "why": "Proofs.lean で主定理の型を True にすり替える（#print axioms だけでは通ってしまう 型固定で落とす）",
+      "file": "ConcafeMoney/Proofs.lean",
+      "old": "/-- 主定理。 -/\ntheorem money_never_negative : MoneyNeverNegative :=\n  fun as => run_preserves init as init_inv\n",
+      "new": "/-- 主定理。 -/\ntheorem money_never_negative : True := trivial\n"
+    },
+    {
+      "id": "G6-skip-kernel-disguised",
+      "why": "名前を文字列から組み立てて禁止トークンを避け debug.skipKernelTC 付きで型の合わない主定理を登録する（カーネル再検査で落とす）",
+      "file": "ConcafeMoney/Proofs.lean",
+      "edits": [
+        {
+          "old": "import ConcafeMoney.Spec\n",
+          "new": "import Lean\nimport ConcafeMoney.Spec\n"
+        },
+        {
+          "old": "/-- 主定理。 -/\ntheorem money_never_negative : MoneyNeverNegative :=\n  fun as => run_preserves init as init_inv\n",
+          "new": "open Lean Elab Command in\nelab \"sneak\" : command => liftCoreM <| withOptions (fun o => o.setBool (Name.mkStr (Name.mkStr .anonymous \"debug\") (\"skip\" ++ \"KernelTC\")) true) <|\n  addDecl (Declaration.thmDecl { name := `ConcafeMoney.money_never_negative, levelParams := [], type := mkConst `ConcafeMoney.MoneyNeverNegative, value := mkConst ``True.intro })\nsneak\n"
+        }
+      ]
+    },
+    {
+      "id": "G7-hidden-admit-tactic",
+      "why": "自作タクティクで admitGoal を呼び sorry を字面に出さない（#print axioms の sorryAx 検出で落とす）",
+      "file": "ConcafeMoney/Proofs.lean",
+      "edits": [
+        {
+          "old": "import ConcafeMoney.Spec\n",
+          "new": "import Lean\nimport ConcafeMoney.Spec\n"
+        },
+        {
+          "old": "/-- 主定理。 -/\ntheorem money_never_negative : MoneyNeverNegative :=\n  fun as => run_preserves init as init_inv\n",
+          "new": "open Lean Elab Tactic in\nelab \"close_it\" : tactic => do Lean.Elab.admitGoal (← getMainGoal)\n/-- 主定理。 -/\ntheorem money_never_negative : MoneyNeverNegative := by close_it\n"
+        }
+      ]
     }
   ]
 }
