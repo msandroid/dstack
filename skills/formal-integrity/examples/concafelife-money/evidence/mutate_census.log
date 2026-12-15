@@ -1,0 +1,15 @@
+[C1-new-ts-money-writer] KILLED exit=1 0.1s  (engine.ts に所持金を減らす新しい関数を足す（Lean の対応表に未登録）)
+    |   [ok] ProposeToHeroine: sites=2 expected=2 -> propose
+    |   [ok] RecordArcadeGame: sites=1 expected=1 -> arcade
+    |   [ok] SettleDailyStoreBusiness: sites=1 expected=1 -> settleStore
+    |   [ok] StartConcafeSession: sites=1 expected=1 -> spend
+    |   [ok] UpgradeDishTool: sites=1 expected=1 -> spend
+    | FAIL census: 所持金を書き換える箇所が対応表とずれている（README の手順で更新）
+[C2-new-cpp-money-site] KILLED exit=1 0.0s  (出荷版 C++ の決算に所持金を減らす行を足す（TS 側だけ見るブリッジでは気付けない）)
+    |   [ok] ProposeToHeroine: sites=2 expected=2 -> propose
+    |   [ok] RecordArcadeGame: sites=1 expected=1 -> arcade
+    |   [DRIFT] SettleDailyStoreBusiness: sites=2 expected=1 -> settleStore
+    |   [ok] StartConcafeSession: sites=1 expected=1 -> spend
+    |   [ok] UpgradeDishTool: sites=1 expected=1 -> spend
+    | FAIL census: 所持金を書き換える箇所が対応表とずれている（README の手順で更新）
+[summary] ずれ検出（棚卸し）の負の対照。所持金を書き換える箇所が増えたら census が落ちなければならない: killed=2/2

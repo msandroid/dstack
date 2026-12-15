@@ -1,0 +1,35 @@
+== src/game/engine.ts  sites=21 functions=16
+  [ok] applyContractMilestone: sites=1 expected=1 -> earn
+  [ok] buyBook: sites=1 expected=1 -> spend
+  [ok] buyStoreSupply: sites=3 expected=3 -> spend
+  [ok] completeCashierShift: sites=1 expected=1 -> earn
+  [ok] completeConstructionShift: sites=1 expected=1 -> earn
+  [ok] completeDateOuting: sites=1 expected=1 -> spend
+  [ok] completeDishShift: sites=1 expected=1 -> earn
+  [ok] createInitialGameState: sites=1 expected=1 -> init
+  [ok] giveGiftToHeroine: sites=2 expected=2 -> spend / propose（指輪）
+  [ok] moveHome: sites=1 expected=1 -> spend
+  [ok] orderShopOption: sites=3 expected=3 -> spend
+  [ok] proposeToHeroine: sites=1 expected=1 -> propose
+  [ok] recordArcadeGame: sites=1 expected=1 -> arcade
+  [ok] settleDailyStoreBusiness: sites=1 expected=1 -> settleStore
+  [ok] startConcafeSession: sites=1 expected=1 -> spend
+  [ok] upgradeDishTool: sites=1 expected=1 -> spend
+== unreal/ConcafeLife/Source/ConcafeLife/Game/ConcafeRules.cpp  sites=22 functions=16
+  [ok] ApplyContractMilestone: sites=1 expected=1 -> earn
+  [ok] BuyBook: sites=1 expected=1 -> spend
+  [ok] BuyStoreSupply: sites=3 expected=3 -> spend
+  [ok] CompleteCashierShift: sites=1 expected=1 -> earn
+  [ok] CompleteConstructionShift: sites=1 expected=1 -> earn
+  [ok] CompleteDateOuting: sites=1 expected=1 -> spend
+  [ok] CompleteDishShift: sites=1 expected=1 -> earn
+  [ok] CreateInitialGameState: sites=1 expected=1 -> init
+  [ok] GiveGiftToHeroine: sites=2 expected=2 -> spend / propose（指輪）
+  [ok] MoveHome: sites=1 expected=1 -> spend
+  [ok] OrderShopOption: sites=3 expected=3 -> spend
+  [ok] ProposeToHeroine: sites=2 expected=2 -> propose
+  [ok] RecordArcadeGame: sites=1 expected=1 -> arcade
+  [ok] SettleDailyStoreBusiness: sites=1 expected=1 -> settleStore
+  [ok] StartConcafeSession: sites=1 expected=1 -> spend
+  [ok] UpgradeDishTool: sites=1 expected=1 -> spend
+PASS census
