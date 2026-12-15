@@ -1,0 +1,26 @@
+[B1-buyBook-guard-removed] KILLED exit=1 0.7s  (秘伝書購入の残高確認を外す)
+    |   completeDateOuting: 478744 -> 478744
+    |   endConcafeSession: 478744 -> 478744
+    |   completeConstructionShift: 478744 -> 557604
+    |   giveGiftToHeroine: 557604 -> 553104
+    |   startConcafeSession: 553104 -> 547104
+    |   buyBook: 547104 -> -4252896
+[B2-entryFee-guard-removed] KILLED exit=1 1.2s  (入店料の残高確認を外す)
+    |   run=27 step=4
+    |   orderShopOption: 0 -> 0
+    |   completeDateOuting: 0 -> 0
+    |   restAtHome: 0 -> 0
+    |   toggleCastStoreShift: 0 -> 0
+    |   startConcafeSession: 0 -> -4000
+[B3-supply-guard-removed] KILLED exit=1 1.2s  (排卵促進薬仕入れの残高確認を外す)
+    |   orderShopOption: 3900 -> 3900
+    |   selectStoreMenu: 3900 -> 3900
+    |   completeDateOuting: 3900 -> 3900
+    |   selectStoreMenu: 3900 -> 3900
+    |   recordArcadeGame: 3900 -> 3900
+    |   buyStoreSupply: 3900 -> -14100
+[B4-price-negative] KILLED exit=1 1.2s  (前提違反（マスターデータに負の価格）を混入する)
+    | [precondition] price fields checked, issues=1
+    |   PRICE_ISSUE supply:staminaDrink=-4000
+    | [bridge] runs=300 steps/run=200 transitions=60000 thrown=0 minMoney=0 nonIntegerMoney=0
+[summary] 実コード（ConcafeLife engine.ts）の負の対照。どれもブリッジ検査が失敗しなければならない: killed=4/4

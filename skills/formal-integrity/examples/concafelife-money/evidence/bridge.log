@@ -1,0 +1,2 @@
+[precondition] price fields checked, issues=0
+[bridge] runs=300 steps/run=200 transitions=60000 thrown=0 minMoney=0 nonIntegerMoney=0

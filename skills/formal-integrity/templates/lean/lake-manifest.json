@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "game_integrity",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
