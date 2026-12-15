@@ -1,0 +1,21 @@
+{
+  "description": "雛形の負の対照。原子的でない購入（確認と減算の分離）に替えると反例が出ること",
+  "workdir": "$TEMPLATES_DIR",
+  "verify": "\"$TEMPLATES_DIR/../scripts/fv_check.sh\" quint quint/inventory.qnt invariant 10 2000 && \"$TEMPLATES_DIR/../scripts/fv_check.sh\" tlc tla/Inventory.tla",
+  "mutations": [
+    {
+      "id": "Q1-quint-check-then-act",
+      "why": "Quint: 購入を確認と減算の2段階にする",
+      "file": "quint/inventory.qnt",
+      "old": "    buyAtomic(p),\n",
+      "new": "    twoStep(p),\n"
+    },
+    {
+      "id": "T1-tla-check-then-act",
+      "why": "TLA+: 購入を確認と減算の2段階にする",
+      "file": "tla/Inventory.tla",
+      "old": "Next == \\E p \\in Players : BuyAtomic(p)",
+      "new": "Next == \\E p \\in Players : Check(p) \\/ Commit(p)"
+    }
+  ]
+}

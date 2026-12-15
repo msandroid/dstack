@@ -1,0 +1,35 @@
+{
+  "description": "Lean モデルの負の対照。どれもビルド（証明）が失敗しなければならない",
+  "workdir": "lean",
+  "verify": "lake build",
+  "mutations": [
+    {
+      "id": "L1-spend-guard-removed",
+      "why": "購入時の残高確認を外す（engine.ts の if (state.money < price) return state を消すのと同じ）",
+      "file": "ConcafeMoney/Spec.lean",
+      "old": "if s.money < p then s else { s with money := s.money - p }",
+      "new": "{ s with money := s.money - p }"
+    },
+    {
+      "id": "L2-store-floor-removed",
+      "why": "日次決算の最低純利益 8000 円を外す（赤字決算で残高が減る）",
+      "file": "ConcafeMoney/Spec.lean",
+      "old": "max 8000 (g - e)",
+      "new": "(g - e)"
+    },
+    {
+      "id": "L3-ring-affordability-removed",
+      "why": "指輪代金の支払い可否確認を外す",
+      "file": "ConcafeMoney/Spec.lean",
+      "old": "else if rp ≤ s.money then",
+      "new": "else if 0 ≤ s.money then"
+    },
+    {
+      "id": "L4-arcade-guard-removed",
+      "why": "ゲームセンター参加費の残高確認を外す",
+      "file": "ConcafeMoney/Spec.lean",
+      "old": "if s.money < c then s else { s with money := s.money - c + prize }",
+      "new": "{ s with money := s.money - c + prize }"
+    }
+  ]
+}

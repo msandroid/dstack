@@ -1,0 +1,6 @@
+name = "game_integrity"
+version = "0.1.0"
+defaultTargets = ["Game"]
+
+[[lean_lib]]
+name = "Game"

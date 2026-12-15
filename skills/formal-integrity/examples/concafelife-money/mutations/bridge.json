@@ -1,0 +1,35 @@
+{
+  "description": "実コード（ConcafeLife engine.ts）の負の対照。どれもブリッジ検査が失敗しなければならない",
+  "workdir": "$CONCAFE_ROOT",
+  "verify": "CONCAFE_ROOT={dir} \"$FV_TOOLS/node_modules/.bin/tsx\" \"$EXAMPLE_DIR/bridge/money_bridge.mts\" 300 200",
+  "mutations": [
+    {
+      "id": "B1-buyBook-guard-removed",
+      "why": "秘伝書購入の残高確認を外す",
+      "file": "src/game/engine.ts",
+      "old": "  if (state.money < book.price) return state;\n",
+      "new": ""
+    },
+    {
+      "id": "B2-entryFee-guard-removed",
+      "why": "入店料の残高確認を外す",
+      "file": "src/game/engine.ts",
+      "old": "  if (state.money < effectiveEntryFee) return state;\n",
+      "new": ""
+    },
+    {
+      "id": "B3-supply-guard-removed",
+      "why": "排卵促進薬仕入れの残高確認を外す",
+      "file": "src/game/engine.ts",
+      "old": "    if (state.money < SUPPLY_PRICES.ovulationBoost) return state;\n",
+      "new": ""
+    },
+    {
+      "id": "B4-price-negative",
+      "why": "前提違反（マスターデータに負の価格）を混入する",
+      "file": "src/data/lifeContent.ts",
+      "old": "  staminaDrink: 4000,",
+      "new": "  staminaDrink: -4000,"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+name = "concafe_money"
+version = "0.1.0"
+defaultTargets = ["ConcafeMoney"]
+
+[[lean_lib]]
+name = "ConcafeMoney"

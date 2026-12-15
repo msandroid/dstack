@@ -13,6 +13,7 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 | [`white-label-app`](skills/white-label-app/SKILL.md) | Renaming product/company, swapping logos/meta, disabling demo mode, scrubbing upstream brand surfaces, writing resale docs |
 | [`liquid-glass-ui`](skills/liquid-glass-ui/SKILL.md) | Liquid Glass 設計・実装・移行・監査（Apple HIG、Web/Expo/Flutter、Figma トークン） |
 | [`kanji-only-reply`](skills/kanji-only-reply/SKILL.md) | ユーザーへの返信方法のルール（要点のみ、漢字・英数字・記号のみ、句読点なし） |
+| [`formal-integrity`](skills/formal-integrity/SKILL.md) | ゲーム・アプリの完全性を Lean 4 / TLA+ / Quint で機械検証（仕様凍結 公理監査 ミューテーション 実コードブリッジ） |
 
 ### liquid-glass-ui
 
@@ -21,6 +22,13 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 - `skills/liquid-glass-ui/references/web-cross-platform-patterns.md` — Web 3エンジン対応、Expo、Tauri/Electron、Flutter
 - `skills/liquid-glass-ui/references/figma-tokens-and-qa.md` — Figma 光学トークンと実機 QA
 - `skills/liquid-glass-ui/scripts/generate_displacement_map.py` — SVG `feDisplacementMap` 用変位マップ生成
+
+### formal-integrity
+
+- `skills/formal-integrity/SKILL.md` — 6 ステップと報酬ハッキング対策ゲート
+- `skills/formal-integrity/scripts/` — `fv_setup.sh`（版固定導入）`fv_check.sh`（ゲート）`fv_mutate.py`（負の対照）
+- `skills/formal-integrity/templates/` — Lean / Quint / TLA+ 雛形
+- `skills/formal-integrity/examples/concafelife-money/` — ConcafeLife 所持金不変条件の実証（証明 ブリッジ 生ログ）
 
 ### 調査ドキュメント
 

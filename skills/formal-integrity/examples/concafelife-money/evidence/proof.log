@@ -1,0 +1,13 @@
+== [1/4] statement freeze
+./Check.lean: OK
+./ConcafeMoney/Spec.lean: OK
+./lakefile.toml: OK
+./lean-toolchain: OK
+== [2/4] forbidden tokens in non-frozen .lean
+ok
+== [3/4] lake build
+Build completed successfully (9 jobs).
+== [4/4] #print axioms
+'ConcafeMoney.money_never_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcafeMoney.inv_inductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS lean /home/claude/dstack/skills/formal-integrity/examples/concafelife-money/lean
