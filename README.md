@@ -14,6 +14,7 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 | [`liquid-glass-ui`](skills/liquid-glass-ui/SKILL.md) | Liquid Glass 設計・実装・移行・監査（Apple HIG、Web/Expo/Flutter、Figma トークン） |
 | [`kanji-only-reply`](skills/kanji-only-reply/SKILL.md) | ユーザーへの返信方法のルール（要点のみ、漢字・英数字・記号のみ、句読点なし） |
 | [`formal-integrity`](skills/formal-integrity/SKILL.md) | ゲーム・アプリの完全性を Lean 4 / TLA+ / Quint で機械検証（仕様凍結 公理監査 ミューテーション 実コードブリッジ） |
+| [`sota-pipeline-scout`](skills/sota-pipeline-scout/SKILL.md) | 生成AI制作の「どの手法を組むのが今いちばん良いか」をエージェントが自分で探して 同条件の試作で検証する（例 生成動画→3D プロップ） |
 
 ### liquid-glass-ui
 
