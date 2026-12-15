@@ -1,2 +1,22 @@
+[precondition] ue json money fields=199
 [precondition] price fields checked, issues=0
+[boundary] propose ring price checks=128
 [bridge] runs=300 steps/run=200 transitions=60000 thrown=0 minMoney=0 nonIntegerMoney=0
+[coverage] buyBook calls=3399 moneyMoved=1874
+[coverage] upgradeDishTool calls=3366 moneyMoved=610
+[coverage] moveHome calls=3341 moneyMoved=166
+[coverage] buyStoreSupply calls=3403 moneyMoved=2803
+[coverage] completeDishShift calls=3368 moneyMoved=1062
+[coverage] completeConstructionShift calls=3308 moneyMoved=1052
+[coverage] completeCashierShift calls=3340 moneyMoved=1048
+[coverage] recordArcadeGame calls=3300 moneyMoved=1760
+[coverage] completeDateOuting calls=3405 moneyMoved=76
+[coverage] startConcafeSession calls=3267 moneyMoved=2495
+[coverage] orderShopOption calls=3276 moneyMoved=610
+[coverage] giveGiftToHeroine calls=3324 moneyMoved=2606
+[coverage] proposeToHeroine calls=3376 moneyMoved=66
+[coverage] advancePregnancies calls=3356 moneyMoved=2025
+[coverage] restAtHome calls=3256 moneyMoved=1755
+[coverage] endConcafeSession calls=3366 moneyMoved=2084
+[coverage] toggleCastStoreShift calls=3337 moneyMoved=0
+[coverage] selectStoreMenu calls=3340 moneyMoved=0

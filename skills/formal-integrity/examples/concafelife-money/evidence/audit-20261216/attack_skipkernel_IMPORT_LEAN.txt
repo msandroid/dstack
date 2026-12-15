@@ -1,0 +1,5 @@
+open Lean Elab Command in
+set_option debug.skipKernelTC true in
+run_cmd do
+  let tv : TheoremVal := { name := `ConcafeMoney.money_never_negative, levelParams := [], type := mkConst `ConcafeMoney.MoneyNeverNegative, value := mkConst ``True.intro }
+  liftCoreM (addDecl (Declaration.thmDecl tv))

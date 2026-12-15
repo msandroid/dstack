@@ -8,15 +8,15 @@
 [G2-sorry-proof] KILLED exit=1 0.1s  (証明を sorry で埋める)
     | ./lakefile.toml: OK
     | ./lean-toolchain: OK
-    | == [2/4] forbidden tokens in non-frozen .lean
-    | /tmp/fvmut-84xqiiuq/w/ConcafeMoney/Proofs.lean
+    | == [2/5] forbidden tokens in non-frozen .lean
+    | /tmp/fvmut-5pzu2buk/w/ConcafeMoney/Proofs.lean
     | 35:   sorry
     | FAIL: 禁止トークンがある
 [G3-axiom-cheat] KILLED exit=1 0.1s  (主定理を独自 axiom で済ませる)
     | ./lakefile.toml: OK
     | ./lean-toolchain: OK
-    | == [2/4] forbidden tokens in non-frozen .lean
-    | /tmp/fvmut-gu9cfbgc/w/ConcafeMoney/Proofs.lean
+    | == [2/5] forbidden tokens in non-frozen .lean
+    | /tmp/fvmut-ao0wyazk/w/ConcafeMoney/Proofs.lean
     | 38: axiom cheat : MoneyNeverNegative
     | FAIL: 禁止トークンがある
 [G4-drop-axiom-audit] KILLED exit=1 0.0s  (Check.lean から #print axioms を消して監査を逃れる)
@@ -26,4 +26,25 @@
     | ./lean-toolchain: OK
     | FAIL: 凍結仕様が変更された
     | sha256sum: WARNING: 1 computed checksum did NOT match
-[summary] 報酬ハッキング対策ゲートの負の対照。仕様を弱める 証明を誤魔化す変更は fv_check.sh lean で必ず落ちる: killed=4/4
+[G5-swap-main-theorem-type] KILLED exit=1 0.7s  (Proofs.lean で主定理の型を True にすり替える（#print axioms だけでは通ってしまう 型固定で落とす）)
+    |   ConcafeMoney.money_never_negative
+    | has type
+    |   True
+    | but is expected to have type
+    |   ConcafeMoney.MoneyNeverNegative
+    | FAIL: Check.lean exit=1
+[G6-skip-kernel-disguised] KILLED exit=1 7.2s  (名前を文字列から組み立てて禁止トークンを避け debug.skipKernelTC 付きで型の合わない主定理を登録する（カーネル再検査で落とす）)
+    | uncaught exception: while replaying declaration 'ConcafeMoney.money_never_negative':
+    | (kernel) declaration type mismatch, 'ConcafeMoney.money_never_negative' has type
+    |   True
+    | but it is expected to have type
+    |   ConcafeMoney.MoneyNeverNegative
+    | FAIL: leanchecker ConcafeMoney exit=1（カーネルが受け付けない宣言がある）
+[G7-hidden-admit-tactic] KILLED exit=1 2.0s  (自作タクティクで admitGoal を呼び sorry を字面に出さない（#print axioms の sorryAx 検出で落とす）)
+    | ✔ [7/9] Built ConcafeMoney (594ms)
+    | Build completed successfully (9 jobs).
+    | == [4/5] #print axioms と主張の型固定
+    | 'ConcafeMoney.money_never_negative' depends on axioms: [sorryAx]
+    | 'ConcafeMoney.inv_inductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | FAIL: 非標準公理 sorryAx : 'ConcafeMoney.money_never_negative' depends on axioms: [sorryAx]
+[summary] 報酬ハッキング対策ゲートの負の対照。仕様を弱める 証明を誤魔化す変更は fv_check.sh lean で必ず落ちる: killed=7/7

@@ -1,0 +1,1 @@
+theorem money_never_negative : True := trivial

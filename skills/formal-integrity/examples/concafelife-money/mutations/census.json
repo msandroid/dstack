@@ -1,0 +1,21 @@
+{
+  "description": "ずれ検出（棚卸し）の負の対照。所持金を書き換える箇所が増えたら census が落ちなければならない",
+  "workdir": "$CONCAFE_ROOT",
+  "verify": "python3 -I \"$EXAMPLE_DIR/census/money_census.py\" {dir} \"$EXAMPLE_DIR/census/census.json\"",
+  "mutations": [
+    {
+      "id": "C1-new-ts-money-writer",
+      "why": "engine.ts に所持金を減らす新しい関数を足す（Lean の対応表に未登録）",
+      "file": "src/game/engine.ts",
+      "old": "export function restAtHome(state: GameState): GameState {\n",
+      "new": "export function payParkingFine(state: GameState): GameState {\n  return {\n    ...state,\n    money: state.money - 5000\n  };\n}\n\nexport function restAtHome(state: GameState): GameState {\n"
+    },
+    {
+      "id": "C2-new-cpp-money-site",
+      "why": "出荷版 C++ の決算に所持金を減らす行を足す（TS 側だけ見るブリッジでは気付けない）",
+      "file": "unreal/ConcafeLife/Source/ConcafeLife/Game/ConcafeRules.cpp",
+      "old": "\t\tNext.Money += NetProfit;\n",
+      "new": "\t\tNext.Money += NetProfit;\n\t\tNext.Money -= Expenses;\n"
+    }
+  ]
+}
