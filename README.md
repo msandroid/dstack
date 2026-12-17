@@ -15,6 +15,11 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 | [`kanji-only-reply`](skills/kanji-only-reply/SKILL.md) | ユーザーへの返信方法のルール（要点のみ、漢字・英数字・記号のみ、句読点なし） |
 | [`formal-integrity`](skills/formal-integrity/SKILL.md) | ゲーム・アプリの完全性を Lean 4 / TLA+ / Quint で機械検証（仕様凍結 公理監査 ミューテーション 実コードブリッジ） |
 | [`sota-pipeline-scout`](skills/sota-pipeline-scout/SKILL.md) | 生成AI制作の「どの手法を組むのが今いちばん良いか」をエージェントが自分で探して 同条件の試作で検証する（例 生成動画→3D プロップ） |
+| [`x-article-to-google-docs`](skills/x-article-to-google-docs/SKILL.md) | X (Twitter) Article / 長文ポストを見出し・リスト・出典リンク・画像付き Google Doc に変換するとき |
+
+### x-article-to-google-docs
+
+- `skills/x-article-to-google-docs/SKILL.md` — 取得（ブラウザ優先）→ 画像収集 → Docs 構成 → 画像を後ろから挿入
 
 ### liquid-glass-ui
 
