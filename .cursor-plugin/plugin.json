@@ -2,7 +2,7 @@
 	"name": "dstack",
 	"displayName": "dstack",
 	"version": "0.2.0",
-	"description": "Private skill pack for white-labeling Gauzy CE / Slate-style apps and Liquid Glass UI design/implementation.",
+	"description": "Private skill pack for white-labeling, Liquid Glass UI, formal integrity, SOTA pipeline scouting, and X Article → Google Docs.",
 	"author": {
 		"name": "msandroid"
 	},
@@ -15,7 +15,9 @@
 		"resale",
 		"liquid-glass",
 		"ui",
-		"design-system"
+		"design-system",
+		"x-article",
+		"google-docs"
 	],
 	"category": "developer-tools",
 	"tags": [
@@ -23,7 +25,9 @@
 		"branding",
 		"deployment",
 		"liquid-glass",
-		"ui"
+		"ui",
+		"google-docs",
+		"x"
 	],
 	"skills": "./skills/"
 }
