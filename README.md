@@ -44,6 +44,7 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 ### 調査ドキュメント
 
 - `docs/liquid-glass-ui-components-research.md` — Liquid Glass UI コンポーネント包括調査
+- [`docs/coreai/`](docs/coreai/README.md) — Apple Core AI 開発者ドキュメント集（Apple 公式 framework ドキュメント、WWDC26 セッション、`coreai-torch` / `coreai-optimization` / `coreai-models`、再取得スクリプト `docs/coreai/_tools/refresh.sh`）
 
 ## Web 用 SVG 屈折マップの生成例
 
