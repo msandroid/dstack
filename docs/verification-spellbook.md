@@ -4,6 +4,10 @@
 
 `【...】` の箇所を対象リポジトリに合わせて書き換え、そのままエージェントへ貼り付けて使用してください。
 
+> **もう一つのスペルブックとの使い分け**:
+> - **本スペルブック (`docs/verification-spellbook.md`)**: リポジトリ固有のユーザー視点操作スキル（`verify-<app>`）と Feature Map を生成し、機能追加ごとの実機操作証跡取得や定期ドリフト保守を回すとき。
+> - **[`skills/game-verification-loop/SPELLBOOK.md`](../skills/game-verification-loop/SPELLBOOK.md)**: 静的検査・テスト品質ラチェット・高速ゲート（`verify:fast` / `verify:deep`）・`fast-check` PBT・形式検証差分・録画 QA の「5層テスト基盤」を構築・運用するとき。
+
 ---
 
 ## 0. クイック選択ガイド（どの呪文を使うか）
