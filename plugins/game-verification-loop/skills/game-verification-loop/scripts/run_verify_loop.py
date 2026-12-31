@@ -104,6 +104,10 @@ def run_single_check(spec: CheckSpec, cwd: pathlib.Path) -> CheckResult:
         rc = 124
         out_tail = str(exc.stdout or "")[-800:]
         err_tail = f"TIMEOUT after {spec.timeout_sec}s"
+    except OSError as exc:
+        rc = 127
+        out_tail = ""
+        err_tail = f"EXECUTION_ERROR: {exc}"
     dt = round(time.perf_counter() - t0, 3)
     return CheckResult(
         name=spec.name,
