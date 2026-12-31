@@ -1,0 +1,100 @@
+{
+  "cache_dirs": [
+    ".cache/verify",
+    ".cache/eslint",
+    ".cache/tsc"
+  ],
+  "tiers": {
+    "fast": [
+      {
+        "name": "Fast-Static",
+        "parallel": true,
+        "checks": [
+          {
+            "name": "check_test_quality",
+            "cmd": ["{python}", "scripts/verify/check_test_quality.py"]
+          },
+          {
+            "name": "oxlint",
+            "cmd": ["{npm}", "run", "lint:oxlint"]
+          }
+        ]
+      },
+      {
+        "name": "Fast-CompileTest",
+        "parallel": true,
+        "checks": [
+          {
+            "name": "eslint_cached",
+            "cmd": ["{npm}", "run", "lint:eslint"]
+          },
+          {
+            "name": "typecheck_inc",
+            "cmd": ["{npm}", "run", "typecheck"]
+          },
+          {
+            "name": "vitest_unit_and_pbt",
+            "cmd": ["{npm}", "test"],
+            "env": {
+              "PBT_RUNS": "{pbt_runs}"
+            }
+          }
+        ]
+      }
+    ],
+    "deep": [
+      {
+        "name": "Fast-Static",
+        "parallel": true,
+        "checks": [
+          {
+            "name": "check_test_quality",
+            "cmd": ["{python}", "scripts/verify/check_test_quality.py"]
+          },
+          {
+            "name": "oxlint",
+            "cmd": ["{npm}", "run", "lint:oxlint"]
+          }
+        ]
+      },
+      {
+        "name": "Fast-CompileTest",
+        "parallel": true,
+        "checks": [
+          {
+            "name": "eslint_cached",
+            "cmd": ["{npm}", "run", "lint:eslint"]
+          },
+          {
+            "name": "typecheck_inc",
+            "cmd": ["{npm}", "run", "typecheck"]
+          },
+          {
+            "name": "vitest_unit_and_pbt",
+            "cmd": ["{npm}", "test"],
+            "env": {
+              "PBT_RUNS": "{pbt_runs}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Deep-BuildAndE2E",
+        "parallel": false,
+        "checks": [
+          {
+            "name": "build",
+            "cmd": ["{npm}", "run", "build"],
+            "timeout_sec": 240
+          },
+          {
+            "name": "playwright_e2e",
+            "cmd": ["{npm}", "run", "test:e2e"],
+            "timeout_sec": 360,
+            "allocate_port_env": "PLAYWRIGHT_PORT"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "game-verification-loop",
+  "displayName": "Game Verification Loop",
+  "version": "1.0.0",
+  "description": "5-layer agent verification and improvement loop for game projects: Lean behavioral test quality auditing, Fast Oxlint + cached ESLint + incremental tsc 3-tier gates, fast-check property testing, Lean 4 x TLA+ cross-engine formal differential checks, and headless Playwright video QA with automatic regression test scaffolding.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "このゲームリポジトリの検証環境を監査し、5層検証ループ（Lean / Fast / PBT / Formal差分 / ヘッドレス録画QA）を実装して",
+    "既存テストの実装密結合と静的検査のボトルネックを診断し、10秒以内の verify:fast ゲートと fast-check プロパティテストを導入して",
+    "ヘッドレス Playwright の動画録画付き主要導線 QA と、失敗時に最小回帰テスト雛形を自動生成する qa:loop を整備して"
+  ],
+  "author": {
+    "name": "msandroid",
+    "url": "https://github.com/msandroid"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/msandroid/dstack.git"
+  }
+}

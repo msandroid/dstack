@@ -1,0 +1,32 @@
+{
+  "name": "game-verification-loop",
+  "displayName": "Game Verification Loop",
+  "version": "1.0.0",
+  "description": "5-layer agent verification and improvement loop for game projects (Lean test audit, Fast Oxlint+cached ESLint+incremental tsc, fast-check PBT, Lean 4 x TLA+ formal differential parity, headless Playwright video QA improvement loop).",
+  "author": {
+    "name": "msandroid"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "game-dev",
+    "verification-loop",
+    "tdd",
+    "oxlint",
+    "fast-check",
+    "property-testing",
+    "playwright",
+    "formal-verification",
+    "lean4",
+    "tla-plus"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "game-dev",
+    "testing",
+    "qa",
+    "verification",
+    "pbt",
+    "formal-verification"
+  ],
+  "skills": "./skills/"
+}

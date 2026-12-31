@@ -1,0 +1,64 @@
+name: Verification Loop CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Fast Static / Oxlint / Cached ESLint / Vitest+PBT / Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore ESLint and TypeScript incremental caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/eslint
+            .cache/tsc
+          key: ${{ runner.os }}-lint-tsc-${{ hashFiles('package-lock.json', 'eslint.config.mjs', '.oxlintrc.json', 'tsconfig.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lint-tsc-
+      - run: npm ci
+      - name: Run Lean test quality, Oxlint, cached ESLint, incremental tsc, PBT, and build
+        env:
+          PBT_RUNS: "1000"
+        run: |
+          npm run check:test-quality
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+
+  e2e-qa:
+    name: Headless Core Funnel & UI QA (Playwright)
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install chromium --with-deps
+      - run: npm run test:e2e
+      - name: Upload Playwright QA evidence on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-qa-evidence
+          path: |
+            test-results/
+            artifacts/qa-loop/
+          retention-days: 7

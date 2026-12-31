@@ -4,7 +4,8 @@ AIエージェント向けの UI・デザインシステム開発スキル＆リ
 
 ## Install
 
-Cursor ではこのリポジトリを private plugin / skill pack として追加するか、`skills/` を Agent Store / プロジェクトの `.cursor/skills/` へコピーしてください。
+- **Cursor**: このリポジトリを private plugin / skill pack として追加するか、`skills/` 配下をプロジェクトの `.cursor/skills/` へコピーしてください。
+- **Antigravity**: ルートの `plugin.json` でリポジトリ全体をプラグインとして導入するか、個別バンドル（例: `plugins/game-verification-loop/`）を `~/.gemini/config/plugins/game-verification-loop/`（Windows では `%USERPROFILE%\.gemini\config\plugins\game-verification-loop\`）へ配置してください。
 
 ## Skills
 
@@ -17,6 +18,14 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 | [`sota-pipeline-scout`](skills/sota-pipeline-scout/SKILL.md) | 生成AI制作の「どの手法を組むのが今いちばん良いか」をエージェントが自分で探して 同条件の試作で検証する（例 生成動画→3D プロップ） |
 | [`x-article-to-google-docs`](skills/x-article-to-google-docs/SKILL.md) | X (Twitter) Article / 長文ポストを見出し・リスト・出典リンク・画像付き Google Doc に変換するとき |
 | [`grok-build-mobile-testing`](skills/grok-build-mobile-testing/SKILL.md) | Grok Build の macOS Cloud Agents（Mac VM）と Linux 入れ子仮想化 Android エミュレーターによるアプリ自動テスト構築・トラブルシュート |
+| [`game-verification-loop`](skills/game-verification-loop/SKILL.md) | ゲームリポジトリ向けの5層エージェント検証・改善ループ（Leanテスト品質監査 / Fast Oxlint+cached ESLint+incremental tsc 3層ゲート / fast-check PBT / Lean 4 x TLA+ クロスエンジン差分 / ヘッドレスPlaywright録画QAと自動回帰テスト雛形生成） |
+
+### game-verification-loop（スキル＆単独プラグイン）
+
+- `skills/game-verification-loop/SKILL.md` — プロジェクト独立性を保つ5層検証・改善ループの設計・導入・運用プレイブック
+- `skills/game-verification-loop/scripts/` — `check_test_quality.py`（Lean 実装結合ラチェット監査）・`run_verify_loop.py`（設定駆動3層並列ランナー）・`qa_loop.py`（ヘッドレスPlaywright録画QA→`findings.json`＆最小回帰テスト雛形自動生成）・`tests/test_verification_kit.py`（自己テスト）
+- `skills/game-verification-loop/templates/` — `test_quality_policy.json`・`.oxlintrc.json`・`tdd-verification.md`・`verify_loop.config.json`・`property_invariants.template.test.ts`・`playwright.qa.config.template.ts`・`ci.verification-loop.yml`
+- [`plugins/game-verification-loop/`](plugins/game-verification-loop/README.md) — Antigravity / Cursor 両対応の単独プラグインバンドル（`plugin.json`・`.cursor-plugin/plugin.json`・`assets/logo.svg`・`rules/AGENTS.md`・`agents/game-verification-architect.md`・`skills/game-verification-loop/`）
 
 ### grok-build-mobile-testing
 
