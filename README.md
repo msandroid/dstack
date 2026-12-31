@@ -34,6 +34,7 @@ AIエージェント向けの UI・デザインシステム開発スキル＆リ
 - `skills/create-verification-skill/SKILL.md` — リポジトリ調査 → `Launch` / `Doctor` / `Drive` / `Evidence` / `Cleanup` / `Helpers` 定義 → Feature Map 生成 → 実機通し証明（クリーンアップ後の証跡残存確認）
 - `skills/create-verification-skill/references/feature-map-example/` — 4 見出し契約（`Sub-features` / `How to get to it (user POV)` / `Driving it with <harness>` / `Gotchas`）の公式サンプル（`README.md`, `create-note.md`, `search.md`）
 - `skills/maintain-verification-skill/SKILL.md` — 並列読み取り専用 Source Wave → 3 不変条件を守る直列 Live Pass → ドリフト/ハーネス/製品不具合の分類と単一 PR 化
+- [`docs/verification-spellbook.md`](docs/verification-spellbook.md) — 各リポジトリで即座に使い回せる定型プロンプト集（初回導入・実装＋証跡・定期保守・切り分け・別マシン導入コマンド）
 
 ### grok-build-mobile-testing
 
@@ -62,6 +63,7 @@ AIエージェント向けの UI・デザインシステム開発スキル＆リ
 
 - `docs/liquid-glass-ui-components-research.md` — Liquid Glass UI コンポーネント包括調査
 - [`docs/coreai/`](docs/coreai/README.md) — Apple Core AI 開発者ドキュメント集（Apple 公式 framework ドキュメント、WWDC26 セッション、`coreai-torch` / `coreai-optimization` / `coreai-models`、再取得スクリプト `docs/coreai/_tools/refresh.sh`）
+- [`docs/verification-spellbook.md`](docs/verification-spellbook.md) — `create-verification-skill` / `maintain-verification-skill` / `verify-<app>` 運用定型プロンプト・スペルブック
 
 ## Web 用 SVG 屈折マップの生成例
 
