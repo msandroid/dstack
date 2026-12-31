@@ -23,6 +23,7 @@ target repository, or be copied into `<repo>/scripts/verify/`.
 
 | Path | Role |
 | --- | --- |
+| `SPELLBOOK.md` | Copy-paste prompt spellbook for onboarding, daily fast loops, PBT exploration, headless QA loops, and pre-PR gates |
 | `scripts/check_test_quality.py` | Layer 1: Lean test quality & coupling ratchet gate (blocks snapshots, skips, tautologies, zero-assertion tests, module mock-fests; checks required PBT domains) |
 | `scripts/run_verify_loop.py` | Layer 2: Config-driven 3-tier parallel verification runner (`--tier fast` / `--tier deep`) with cache creation and JSON timing telemetry |
 | `scripts/qa_loop.py` | Layer 5: Headless Playwright video QA -> `agent-qa`-compatible `findings.json` + Markdown report + automatic regression test scaffold generator |

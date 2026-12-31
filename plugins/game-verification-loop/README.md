@@ -10,6 +10,7 @@
 game-verification-loop/
 ├── plugin.json                         # Antigravity プラグインマニフェスト
 ├── .cursor-plugin/plugin.json          # Cursor プラグインマニフェスト
+├── SPELLBOOK.md                        # リポジトリ利用時の定型文・プロンプト集
 ├── assets/logo.svg                     # プラグインアイコン
 ├── rules/AGENTS.md                     # 常時適用される5層検証ループ規約
 ├── agents/game-verification-architect.md
@@ -31,6 +32,8 @@ game-verification-loop/
 ```
 
 ## クイックスタート
+
+- リポジトリでの具体的な呼び出し定型文は [`SPELLBOOK.md`](SPELLBOOK.md) を参照してください。
 
 1. 任意のゲームリポジトリへ `templates/` の設定・ルール雛形をコピーし、プロジェクト固有のテストパスやコマンドに合わせて調整する。
 2. 依存ツールを導入する:
