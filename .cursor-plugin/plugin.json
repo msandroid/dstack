@@ -1,8 +1,8 @@
 {
 	"name": "dstack",
 	"displayName": "dstack",
-	"version": "0.2.0",
-	"description": "Private skill pack for white-labeling, Liquid Glass UI, formal integrity, SOTA pipeline scouting, X Article → Google Docs, and Grok Build mobile/macOS app testing.",
+	"version": "0.3.0",
+	"description": "Private skill pack for white-labeling, Liquid Glass UI, formal integrity, SOTA pipeline scouting, X Article → Google Docs, Grok Build mobile/macOS app testing, and project verification skill generation/maintenance.",
 	"author": {
 		"name": "msandroid"
 	},
@@ -17,7 +17,10 @@
 		"ui",
 		"design-system",
 		"x-article",
-		"google-docs"
+		"google-docs",
+		"verification",
+		"feature-map",
+		"e2e"
 	],
 	"category": "developer-tools",
 	"tags": [
@@ -27,7 +30,9 @@
 		"liquid-glass",
 		"ui",
 		"google-docs",
-		"x"
+		"x",
+		"verification",
+		"qa"
 	],
 	"skills": "./skills/"
 }
