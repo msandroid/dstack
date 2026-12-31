@@ -1,8 +1,8 @@
 {
 	"name": "dstack",
 	"displayName": "dstack",
-	"version": "0.3.0",
-	"description": "Private skill & plugin pack for white-labeling, Liquid Glass UI, formal integrity, 5-layer game verification loops, SOTA pipeline scouting, X Article → Google Docs, and Grok Build mobile/macOS app testing.",
+	"version": "0.3.1",
+	"description": "Private skill & plugin pack for white-labeling, Liquid Glass UI, formal integrity, 5-layer game verification loops, project verification skill generation/maintenance, SOTA pipeline scouting, X Article → Google Docs, and Grok Build mobile/macOS app testing.",
 	"author": {
 		"name": "msandroid"
 	},
@@ -18,6 +18,9 @@
 		"design-system",
 		"x-article",
 		"google-docs",
+		"verification",
+		"feature-map",
+		"e2e",
 		"game-verification-loop",
 		"oxlint",
 		"fast-check",
@@ -33,6 +36,7 @@
 		"ui",
 		"google-docs",
 		"x",
+		"verification",
 		"game-dev",
 		"testing",
 		"qa"
