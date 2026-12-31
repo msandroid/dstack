@@ -17,6 +17,14 @@ Cursor ではこのリポジトリを private plugin / skill pack として追�
 | [`sota-pipeline-scout`](skills/sota-pipeline-scout/SKILL.md) | 生成AI制作の「どの手法を組むのが今いちばん良いか」をエージェントが自分で探して 同条件の試作で検証する（例 生成動画→3D プロップ） |
 | [`x-article-to-google-docs`](skills/x-article-to-google-docs/SKILL.md) | X (Twitter) Article / 長文ポストを見出し・リスト・出典リンク・画像付き Google Doc に変換するとき |
 | [`grok-build-mobile-testing`](skills/grok-build-mobile-testing/SKILL.md) | Grok Build の macOS Cloud Agents（Mac VM）と Linux 入れ子仮想化 Android エミュレーターによるアプリ自動テスト構築・トラブルシュート |
+| [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | 対象リポジトリをユーザー視点で起動・操作・証跡保存するプロジェクト固有の検証スキル（`verify-<app>`）と Feature Map を生成・実機証明するとき |
+| [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | 既存の検証スキルと Feature Map を定期監査し、並列ソース照合＋実機ライブ検証でドリフトを単一 PR で修正するとき |
+
+### create-verification-skill / maintain-verification-skill
+
+- `skills/create-verification-skill/SKILL.md` — リポジトリ調査 → `Launch` / `Doctor` / `Drive` / `Evidence` / `Cleanup` / `Helpers` 定義 → Feature Map 生成 → 実機通し証明（クリーンアップ後の証跡残存確認）
+- `skills/create-verification-skill/references/feature-map-example/` — 4 見出し契約（`Sub-features` / `How to get to it (user POV)` / `Driving it with <harness>` / `Gotchas`）の公式サンプル（`README.md`, `create-note.md`, `search.md`）
+- `skills/maintain-verification-skill/SKILL.md` — 並列読み取り専用 Source Wave → 3 不変条件を守る直列 Live Pass → ドリフト/ハーネス/製品不具合の分類と単一 PR 化
 
 ### grok-build-mobile-testing
 
