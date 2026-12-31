@@ -59,31 +59,34 @@ def extract_playwright_failures(results_json: dict[str, Any]) -> list[dict[str, 
         for spec in suite.get("specs", []):
             spec_title = str(spec.get("title") or "unnamed_spec")
             for test_item in spec.get("tests", []):
-                for res in test_item.get("results", []):
-                    if res.get("status") not in ("passed", "skipped"):
-                        err_obj = res.get("error") or {}
-                        err_msg = str(err_obj.get("message") or res.get("status") or "unknown error")
-                        attachments = res.get("attachments", [])
-                        videos = [
-                            str(a.get("path"))
-                            for a in attachments
-                            if a.get("path") and str(a.get("contentType", "")).startswith("video/")
-                        ]
-                        shots = [
-                            str(a.get("path"))
-                            for a in attachments
-                            if a.get("path") and str(a.get("contentType", "")).startswith("image/")
-                        ]
-                        failures.append(
-                            {
-                                "title": spec_title,
-                                "file": str(spec.get("file") or file_name),
-                                "status": str(res.get("status")),
-                                "error": err_msg,
-                                "videos": videos,
-                                "screenshots": shots,
-                            }
-                        )
+                results = test_item.get("results", [])
+                if not results:
+                    continue
+                res = results[-1]
+                if res.get("status") not in ("passed", "skipped"):
+                    err_obj = res.get("error") or {}
+                    err_msg = str(err_obj.get("message") or res.get("status") or "unknown error")
+                    attachments = res.get("attachments", [])
+                    videos = [
+                        str(a.get("path"))
+                        for a in attachments
+                        if a.get("path") and str(a.get("contentType", "")).startswith("video/")
+                    ]
+                    shots = [
+                        str(a.get("path"))
+                        for a in attachments
+                        if a.get("path") and str(a.get("contentType", "")).startswith("image/")
+                    ]
+                    failures.append(
+                        {
+                            "title": spec_title,
+                            "file": str(spec.get("file") or file_name),
+                            "status": str(res.get("status")),
+                            "error": err_msg,
+                            "videos": videos,
+                            "screenshots": shots,
+                        }
+                    )
         for child in suite.get("suites", []):
             walk_suite(child, file_name)
 
@@ -102,8 +105,8 @@ def generate_repro_scaffold(
     scaffold_dir.mkdir(parents=True, exist_ok=True)
     file_name = f"repro_{finding_id.lower()}_{slugify(title)}.spec.ts"
     target = scaffold_dir / file_name
-    safe_err = error_message.splitlines()[0].replace("`", "'")[:180]
-    safe_title = title.replace('"', "'")
+    safe_err = re.sub(r"[\r\n]+", " ", error_message.splitlines()[0] if error_message else "").replace("`", "'")[:180]
+    safe_title = re.sub(r"[\r\n]+", " ", title).replace("\\", "\\\\").replace('"', "'").strip()
     content = "\n".join(
         [
             'import { expect, test } from "@playwright/test";',

@@ -2,6 +2,10 @@
 
 `game-verification-loop` プラグインおよび 5 層検証・改善ループ（Lean / Fast / PBT / Formal 差分 / ヘッドレス録画 QA）を、任意のゲームリポジトリで呼び出すためのコピペ用プロンプト集です。`<>` 内だけ書き換えて使用してください。
 
+> **もう一つのスペルブックとの使い分け**:
+> - **本スペルブック (`game-verification-loop`)**: 静的検査・テスト品質ラチェット・高速ゲート (`verify:fast` / `verify:deep`)・`fast-check` PBT・形式検証差分・録画 QA の「5層テスト基盤」を構築・運用するとき。
+> - **`docs/verification-spellbook.md` (`create-verification-skill` / `maintain-verification-skill`)**: リポジトリ固有のユーザー視点操作スキル (`verify-<app>`) と Feature Map を生成し、機能追加ごとの実機操作証跡取得や定期ドリフト保守を回すとき。
+
 ---
 
 ## 1. 初回導入（5 層検証環境が未導入のリポジトリ向け）

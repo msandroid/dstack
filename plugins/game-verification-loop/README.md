@@ -16,6 +16,7 @@ game-verification-loop/
 ├── agents/game-verification-architect.md
 └── skills/game-verification-loop/
     ├── SKILL.md                        # 導入・監査・運用プレイブック
+    ├── SPELLBOOK.md                    # スキル同梱の定型プロンプト集（ルートと同内容）
     ├── scripts/
     │   ├── check_test_quality.py       # Layer 1: Lean テスト品質・実装結合監査ゲート
     │   ├── run_verify_loop.py          # Layer 2: 3層速度予算並列オーケストレーター

@@ -32,7 +32,19 @@ from typing import Any
 
 SNAPSHOT_RE = re.compile(r"\b(?:toMatchSnapshot|toMatchInlineSnapshot)\s*\(")
 SKIP_OR_ONLY_RE = re.compile(
-    r"\b(?:(?:test|it|describe)\.(?:" + "skip" + "|" + "only" + r")|x" + "it" + r"|x" + "describe" + r")\s*\("
+    r"\b(?:(?:test|it|describe)\.(?:"
+    + "skip"
+    + "|"
+    + "only"
+    + "|"
+    + "fixme"
+    + "|"
+    + "todo"
+    + r")|x"
+    + "it"
+    + r"|x"
+    + "describe"
+    + r")\s*\("
 )
 TAUTOLOGY_RE = re.compile(
     r"expect\(\s*(?:true|false|1|0)\s*\)\.(?:toBe|toEqual)\(\s*(?:true|false|1|0)\s*\)"
@@ -42,8 +54,8 @@ RENDER_MARKUP_RE = re.compile(r"\brenderToStaticMarkup\s*\(")
 DOM_HTML_RE = re.compile(r"\.(?:innerHTML|outerHTML)\b")
 SPY_ON_RE = re.compile(r"\b(?:vi|jest)\.spyOn\s*\(")
 CSS_CLASS_ASSERT_RE = re.compile(r"toMatch\(\s*/[^/\n]*(?:class=|style=|rgb\(|px)[^/\n]*/")
-TEST_CASE_RE = re.compile(r"\b(?:it|test)\s*\(")
-ASSERTION_RE = re.compile(r"\b(?:expect|fc\.assert|assert\.)\s*\(")
+TEST_CASE_RE = re.compile(r"\b(?:it|test)(?:\.(?:each|concurrent|sequential|fails))?\s*\(")
+ASSERTION_RE = re.compile(r"\b(?:expect|fc\.assert|assert(?:\.\w+)?)\s*\(")
 FC_IMPORT_RE = re.compile(r"""from\s+["']fast-check["']""")
 DOMAIN_TAG_RE = re.compile(r"@pbt-domain\s+([a-z0-9_-]+)")
 
@@ -77,14 +89,40 @@ def collect_test_files(root: pathlib.Path, globs: list[str]) -> list[pathlib.Pat
     return [found[k] for k in sorted(found)]
 
 
+REGEX_PREFIX_KEYWORDS = frozenset(
+    {"return", "case", "throw", "in", "of", "typeof", "void", "delete", "yield", "await", "new", "else", "do"}
+)
+REGEX_PREFIX_CHARS = frozenset("=(,[{:;!?&|+-*%^~<>")
+
+
+def _can_start_regex_literal(out_chars: list[str]) -> bool:
+    idx = len(out_chars) - 1
+    while idx >= 0 and out_chars[idx] in " \t\r\n":
+        idx -= 1
+    if idx < 0:
+        return True
+    ch = out_chars[idx]
+    if ch in REGEX_PREFIX_CHARS:
+        return True
+    if ch.isalnum() or ch in "_$":
+        end = idx + 1
+        while idx >= 0 and (out_chars[idx].isalnum() or out_chars[idx] in "_$"):
+            idx -= 1
+        word = "".join(out_chars[idx + 1 : end])
+        return word in REGEX_PREFIX_KEYWORDS
+    return False
+
+
 def strip_comments_preserving_lines(text: str) -> str:
-    """Remove // and /* */ comments while preserving line numbers and string literals."""
+    """Remove // and /* */ comments while preserving line numbers, strings, and regex literals."""
     out_chars: list[str] = []
     i = 0
     n = len(text)
     in_single = False
     in_double = False
     in_template = False
+    in_regex = False
+    in_regex_class = False
     while i < n:
         ch = text[i]
         nxt = text[i + 1] if i + 1 < n else ""
@@ -118,6 +156,23 @@ def strip_comments_preserving_lines(text: str) -> str:
                 in_template = False
             i += 1
             continue
+        if in_regex:
+            out_chars.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out_chars.append(nxt)
+                i += 2
+                continue
+            if ch == "\n":
+                in_regex = False
+                in_regex_class = False
+            elif ch == "[" and not in_regex_class:
+                in_regex_class = True
+            elif ch == "]" and in_regex_class:
+                in_regex_class = False
+            elif ch == "/" and not in_regex_class:
+                in_regex = False
+            i += 1
+            continue
 
         if ch == "/" and nxt == "/":
             while i < n and text[i] != "\n":
@@ -140,6 +195,9 @@ def strip_comments_preserving_lines(text: str) -> str:
             in_double = True
         elif ch == "`":
             in_template = True
+        elif ch == "/" and nxt not in ("/", "*") and _can_start_regex_literal(out_chars):
+            in_regex = True
+            in_regex_class = False
         out_chars.append(ch)
         i += 1
     return "".join(out_chars)

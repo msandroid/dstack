@@ -86,11 +86,11 @@ Adapt `templates/property_invariants.template.test.ts` (`import * as fc from "fa
 and verify 4 core game invariant domains across 250 (fast) / 2,000+ (deep) generated inputs:
 1. **`save_roundtrip`**: Arbitrary valid game states survive save -> load without `NaN` or data loss;
    arbitrary corrupted/malformed JSON never crashes load and yields a bounded valid state.
-2. **`economy_contract`**: Arbitrary action sequences keep currency non-negative and finite,
+2. **`economy_progression`**: Arbitrary action sequences keep currency non-negative and finite,
    cumulative earnings monotonically non-decreasing, and milestone rewards idempotent.
-3. **`probability_conception`** (or **`probability_formulas`**): Rates remain bounded integers,
+3. **`probability_formulas`**: Rates remain bounded integers,
    guaranteed-win flags strictly return 100%, and bonuses are monotonically non-decreasing.
-4. **`video_fsm`** (or **`state_machine`**): Arbitrary action sequences never transition to an
+4. **`state_machine`**: Arbitrary action sequences never transition to an
    unknown scene/state or leave bounded gauges out of range or `NaN`.
 
 ### Layer 4: Formal Verification & Cross-Engine Differential Parity
@@ -127,3 +127,6 @@ Unreal `-RenderOffscreen -unattended`, never stealing user desktop focus):
 - [ ] Formal differential oracle + TLA+ TLC + cross-engine native test pass with 0 mismatches (when applicable).
 - [ ] `qa_loop.py` completes headlessly with video/screenshot evidence and 0 findings.
 - [ ] Repository SSOT docs (`CODEBASE_MAP.md`, `TASKS.md`, etc.) are synchronized.
+
+## Companion Skills (User-POV Verification)
+- For repository-specific user-POV drive harnesses (`verify-<app>`) and Feature Maps, pair this 5-layer gate kit with `create-verification-skill` / `maintain-verification-skill` and `docs/verification-spellbook.md` in `msandroid/dstack`.

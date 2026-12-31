@@ -175,6 +175,104 @@ class VerificationKitTests(unittest.TestCase):
             self.assertTrue(report_path.is_file())
             self.assertTrue(pathlib.Path(findings[0].repro_scaffold or "").is_file())
 
+    def test_check_test_quality_handles_assert_methods_regex_literals_and_fixme_todo(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            tf_ok = root / "src" / "__tests__" / "node_assert.test.ts"
+            tf_ok.parent.mkdir(parents=True, exist_ok=True)
+            tf_ok.write_text(
+                "\n".join(
+                    [
+                        'import assert from "node:assert/strict";',
+                        'import { test } from "vitest";',
+                        'test.each([1, 2])("valid %i", (n) => {',
+                        "  assert.equal(n, n);",
+                        "  assert(n > 0);",
+                        "});",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            policy = {
+                "test_globs": ["src/**/*.test.ts"],
+                "hard_ban_rules": {
+                    "snapshots": True,
+                    "skipped_or_only_tests": True,
+                    "tautology_assertions": True,
+                    "zero_assertion_tests": True,
+                    "max_module_mocks_per_file": 0,
+                },
+                "ratchet_ceilings": {},
+            }
+            errors_ok, audits_ok, _ = ctq.audit_repository(root, policy, require_pbt=False)
+            self.assertEqual(errors_ok, [])
+            self.assertEqual(audits_ok[0].test_cases, 1)
+            self.assertEqual(audits_ok[0].assertions, 2)
+
+            tf_bad = root / "src" / "__tests__" / "regex_and_fixme.test.ts"
+            tf_bad.write_text(
+                "\n".join(
+                    [
+                        'import { expect, it, test } from "vitest";',
+                        'it("regex with double slash does not hide snapshot", () => {',
+                        '  expect("https://example.com").toMatch(/https?:\\/\\//); expect({ a: 1 }).toMatchSnapshot();',
+                        "});",
+                        'test.fixme("deferred", () => {});',
+                        'it.todo("placeholder");',
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            errors_bad, _, _ = ctq.audit_repository(root, policy, require_pbt=False)
+            joined = "\n".join(errors_bad)
+            self.assertIn("[SNAPSHOT_BANNED]", joined)
+            self.assertGreaterEqual(joined.count("[SKIP_OR_ONLY]"), 2)
+
+    def test_run_verify_loop_handles_missing_binary_gracefully(self) -> None:
+        res = rvl.run_single_check(
+            rvl.CheckSpec("missing_bin", ["__nonexistent_binary_for_test_12345__"]),
+            pathlib.Path.cwd(),
+        )
+        self.assertFalse(res.passed)
+        self.assertEqual(res.returncode, 127)
+        self.assertIn("EXECUTION_ERROR", res.stderr_tail)
+
+    def test_qa_loop_ignores_retried_flaky_pass_and_escapes_title_quotes(self) -> None:
+        flaky_pass = {
+            "suites": [
+                {
+                    "file": "flaky.spec.ts",
+                    "specs": [
+                        {
+                            "title": "passes on retry",
+                            "tests": [
+                                {
+                                    "results": [
+                                        {"status": "failed", "error": {"message": "transient"}},
+                                        {"status": "passed"},
+                                    ]
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ]
+        }
+        self.assertEqual(qa_loop.extract_playwright_failures(flaky_pass), [])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            scaffold = qa_loop.generate_repro_scaffold(
+                scaffold_dir=pathlib.Path(tmp),
+                finding_id="QA-002",
+                title='Button "Start"\nfailed',
+                spec_file="core.spec.ts",
+                error_message="boom",
+            )
+            body = scaffold.read_text(encoding="utf-8")
+            self.assertIn('test("QA-002 regression: Button \'Start\' failed"', body)
+
 
 if __name__ == "__main__":
     unittest.main()
