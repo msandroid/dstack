@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "description": "Lean behavioral test quality & implementation-coupling policy template",
+  "test_globs": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "e2e/**/*.spec.ts"
+  ],
+  "hard_ban_rules": {
+    "snapshots": true,
+    "skipped_or_only_tests": true,
+    "tautology_assertions": true,
+    "zero_assertion_tests": true,
+    "max_module_mocks_per_file": 0
+  },
+  "ratchet_ceilings": {
+    "render_to_static_markup_calls": 0,
+    "dom_html_string_checks": 0,
+    "spy_on_calls": 0,
+    "css_class_assertions": 0
+  },
+  "pbt_requirements": {
+    "min_pbt_files": 1,
+    "required_domains": [
+      "save_roundtrip",
+      "economy_progression",
+      "probability_formulas",
+      "state_machine"
+    ]
+  },
+  "size_advisory": {
+    "warn_file_lines": 1200,
+    "warn_test_cases_per_file": 80
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="gvlBg" x1="28" y1="24" x2="228" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="gvlRing" x1="48" y1="48" x2="208" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#gvlBg)" stroke="url(#gvlRing)" stroke-width="10"/>
+  <path d="M128 58C166.66 58 198 89.34 198 128C198 152.7 185.18 174.4 165.8 186.8" stroke="#38BDF8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M128 198C89.34 198 58 166.66 58 128C58 103.3 70.82 81.6 90.2 69.2" stroke="#34D399" stroke-width="12" stroke-linecap="round"/>
+  <polygon points="156,174 176,188 158,200" fill="#38BDF8"/>
+  <polygon points="100,82 80,68 98,56" fill="#34D399"/>
+  <path d="M96 130L118 152L162 106" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

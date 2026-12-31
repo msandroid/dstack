@@ -1,0 +1,19 @@
+{
+  "name": "dstack",
+  "displayName": "dstack",
+  "version": "0.3.1",
+  "description": "Private AI-agent skill & plugin pack: 5-layer game verification loop, project verification skill generation/maintenance, Lean 4 / TLA+ formal integrity, Liquid Glass UI, SOTA pipeline scouting, white-label apps, X Article to Google Docs, and mobile testing.",
+  "suggestedPrompts": [
+    "このゲームリポジトリへ game-verification-loop の5層検証・改善環境を実装して",
+    "formal-integrity を使ってゲーム状態の不変条件を Lean 4 / TLA+ で機械検証して",
+    "Liquid Glass UI の設計ルールに従って画面コンポーネントを監査・改修して"
+  ],
+  "author": {
+    "name": "msandroid",
+    "url": "https://github.com/msandroid"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/msandroid/dstack.git"
+  }
+}
